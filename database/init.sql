@@ -48,3 +48,10 @@ CREATE TABLE rsvps (
         REFERENCES events(id)
         ON DELETE CASCADE
 );
+
+INSERT INTO users (name, email, password)
+VALUES (
+    'Anuraj Dev',
+    'anuraj@gmail.com',
+    '$2b$10$0qxdcSTMfDs/sBkLT/j4Mee7EHSUoothopKL2ESUUtnW5q6jgGBau'
+);

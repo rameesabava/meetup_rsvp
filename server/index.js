@@ -1,19 +1,22 @@
-const express = require("express");
-const cors = require("cors");
-require("dotenv").config();
+const express = require("express")
+const cors = require("cors")
+require("dotenv").config()
 
-const db = require("./config/db");
+const routes = require('./routes/allRoutes')
 
-const server = express();
+const db = require("./config/db")
 
-server.use(cors());
-server.use(express.json());
+const server = express()
+
+server.use(cors())
+server.use(express.json())
+server.use("/api/auth", routes)
 
 server.get("/", (req, res) => {
     res.json({
         message: "Server Started"
-    });
-});
+    })
+})
 
 server.get("/api/test-db", async (req, res) => {
     try {
