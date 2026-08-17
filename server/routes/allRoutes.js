@@ -25,4 +25,13 @@ router.delete('/events/:id',jwtMiddleware,eventController.deleteEventController)
 // create rsvp
 router.post('/events/:eventId/rsvp',jwtMiddleware,rsvpController.createRsvpController)
 
+// get rsvp
+router.get('/events/:eventId/rsvp',jwtMiddleware,rsvpController.getRsvpsController)
+
+// get rsvp details for an event
+router.get('/events/:eventId/rsvpDetails',jwtMiddleware,rsvpController.getRsvpDetailsController)
+
+// get rsvp details for an event
+router.delete('/events/:eventId/rsvp',jwtMiddleware,rsvpController.deleteRsvpController)
+
 module.exports = router
