@@ -2,7 +2,8 @@ const express = require("express")
 const cors = require("cors")
 require("dotenv").config()
 
-const routes = require('./routes/allRoutes')
+const authroutes = require('./routes/authroutes')
+const allroutes = require('./routes/allRoutes')
 
 const db = require("./config/db")
 
@@ -10,7 +11,9 @@ const server = express()
 
 server.use(cors())
 server.use(express.json())
-server.use("/api/auth", routes)
+server.use("/api/auth", authroutes)
+server.use("/api",allroutes)
+
 
 server.get("/", (req, res) => {
     res.json({

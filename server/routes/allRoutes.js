@@ -1,9 +1,28 @@
 const express = require('express')
-const userController = require('../controllers/userController')
+
+const eventController = require('../controllers/eventController')
+const rsvpController = require('../controllers/rsvpController')
+
+const jwtMiddleware = require('../middlewares/jwtMiddleware')
 
 const router = new express.Router()
 
-// user login
-router.post('/login',userController.loginController)
+// create event
+router.post('/events',jwtMiddleware,eventController.createEventController)
+
+// get all events
+router.get('/events',jwtMiddleware,eventController.getAllEventsController)
+
+// get single event
+router.get('/events/:id',jwtMiddleware,eventController.getSingleEventController)
+
+// update event
+router.put('/events/:id',jwtMiddleware,eventController.updateEventController)
+
+// delete event
+router.delete('/events/:id',jwtMiddleware,eventController.deleteEventController)
+
+// create rsvp
+router.post('/events/:eventId/rsvp',jwtMiddleware,rsvpController.createRsvpController)
 
 module.exports = router
